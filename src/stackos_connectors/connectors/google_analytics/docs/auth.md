@@ -11,6 +11,17 @@ The [bundled catalog](../catalog.json) is the installed contract for method fiel
 
 Service-account token success does not establish Analytics account/property access. Inventory probes return observed provider facts, including an empty inventory.
 
+For the saved `oauth2_access_token` method, explicit credential verification first
+uses Google's [tokeninfo diagnostic endpoint](https://docs.cloud.google.com/docs/authentication/token-types#user-access-tokens)
+to obtain the token's actual scopes, then retains the Analytics account-summary
+read. Only a successful combined probe returns normalized grant evidence. Missing
+or malformed scopes, invalid expiry, expired tokens and failed requests return no
+grant evidence. Requested scopes are never substituted. This does not prove
+access to a particular GA4 property or run token inspection during actions.
+The endpoint is fixed HTTPS with redirects disabled; its secret-bearing request
+URL is excluded from HTTPX request logs and raw responses/errors are not exposed.
+The consumer persists evidence and clears it when the token is replaced.
+
 `request_token` receives resolved application/key fields and performs only the requested grant. Actions and `probe_credentials` receive resolved execution fields. Discovery, probes and actions never acquire or refresh implicitly. The consumer owns credential/state/PKCE custody, callbacks, refresh timing and concurrency, permissions, persistence and audit. Token results and authorization URLs are sensitive in-process values.
 
 Provider references retained from the reviewed catalog (not a new live verification):
