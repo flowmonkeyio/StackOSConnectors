@@ -228,14 +228,25 @@ Python 3.12 or newer is required. Source:
 Published releases can be installed with:
 
 ```bash
-python -m pip install stackos-connectors==0.2.9
+python -m pip install stackos-connectors==0.2.10
 ```
 
-Or add `stackos-connectors==0.2.9` to your Python dependency requirements.
+Or add `stackos-connectors==0.2.10` to your Python dependency requirements.
 
 Install from a local checkout with `pip install /path/to/StackOSConnectors`, or
 build a wheel with `python -m build --wheel` and install that wheel. Runtime use
 needs only the installed package and its declared dependencies.
+
+### 0.2.10 release notes
+
+- Verify saved Google Analytics access tokens with Google's token inspection
+  endpoint and the existing account-summary probe. Return actual granted scopes
+  only after both checks succeed; do not substitute requested scopes or claim
+  access to a particular property.
+- Recognize the full `analytics` grant as satisfying `analytics.readonly` for
+  Google Analytics reports, while preserving reverse and unrelated-scope denials.
+- Retain the published 0.2.9 connector behavior, including explicit QuickBooks
+  token revocation and caller-owned authentication and persistence.
 
 ### 0.2.9 release notes
 

@@ -22,6 +22,12 @@ The endpoint is fixed HTTPS with redirects disabled; its secret-bearing request
 URL is excluded from HTTPX request logs and raw responses/errors are not exposed.
 The consumer persists evidence and clears it when the token is replaced.
 
+Google's [report authorization contract](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport#authorization-scopes)
+accepts either `analytics.readonly` or `analytics`. For `google-analytics`,
+`auth.scope_satisfies` therefore recognizes the full `analytics` grant as
+satisfying `analytics.readonly`. This is one-way compatibility; requested scopes
+remain unchanged and the consumer still owns permission enforcement.
+
 `request_token` receives resolved application/key fields and performs only the requested grant. Actions and `probe_credentials` receive resolved execution fields. Discovery, probes and actions never acquire or refresh implicitly. The consumer owns credential/state/PKCE custody, callbacks, refresh timing and concurrency, permissions, persistence and audit. Token results and authorization URLs are sensitive in-process values.
 
 Provider references retained from the reviewed catalog (not a new live verification):
