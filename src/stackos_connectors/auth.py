@@ -151,6 +151,11 @@ def scope_satisfies(connector: str, required: str, granted: set[str]) -> bool:
         from .connectors.google_search_console.auth import READ_SCOPE, WRITE_SCOPE
 
         return required == READ_SCOPE and WRITE_SCOPE in granted
+    if connector == "google-analytics":
+        return (
+            required == "https://www.googleapis.com/auth/analytics.readonly"
+            and "https://www.googleapis.com/auth/analytics" in granted
+        )
     return False
 
 
