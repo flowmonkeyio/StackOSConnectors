@@ -64,6 +64,7 @@
     },
     {
       "key": "oauth2_access_token",
+      "evidence_source": "provider_probe",
       "description": "Supply the resolved Google access token; acquire and refresh it outside execution.",
       "fields_schema": {
         "type": "object",
